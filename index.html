@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Подбор котлов · Демонстрация второго шага</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#132b46;--muted:#516980;--blue:#125fc9;--line:#d6e0ea}
+body{margin:0;background:#f2f6fa;color:var(--ink);font:16px/1.45 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,94%);margin:clamp(16px,5vh,68px) auto}
+header,footer,.row,.count,.switch,.back,.brand,.line{display:flex;align-items:center}
+header,footer,.row,.line{justify-content:space-between;gap:12px}
+.brand{font-size:clamp(16px,2vw,20px);font-weight:650;letter-spacing:-.03em;gap:11px}
+.brand svg{width:37px;height:37px;flex-shrink:0}
+button,select{cursor:pointer;font:inherit;color:inherit;background:white}
+button{border:none;padding:0}
+.back{gap:7px;color:var(--blue);background:transparent;font-size:14px;font-weight:600;min-height:44px}
+.back:hover{text-decoration:underline}
+section{margin:19px 0 14px;background:white;display:grid;grid-template-columns:37% minmax(0,1fr);border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 36px #13315308}
+.controls{padding:clamp(22px,3vw,42px);position:relative}
+.eyebrow{font-size:12px;letter-spacing:.11em;font-weight:700;color:var(--blue);text-transform:uppercase}
+h1{font-size:clamp(28px,3vw,37px);letter-spacing:-.045em;line-height:1.13;margin:9px 0 10px;font-weight:700}
+.sub{font-size:15px;color:var(--muted);margin:0 0 29px}
+.field{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+select,.count{height:50px;border:1px solid #b8cada;border-radius:10px;width:100%;margin-bottom:20px;font-size:18px;font-weight:600}
+select{appearance:none;padding:0 16px}
+.sel{position:relative}
+.sel svg{position:absolute;right:17px;top:17px;pointer-events:none}
+.count{justify-content:space-between;overflow:hidden}
+.count button{color:var(--blue);font-size:25px;height:100%;width:54px;background:#f1f6fc;line-height:1}
+.count button:disabled{opacity:.35;cursor:default}
+.count button:enabled:hover{background:#ddebff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4992ed;outline-offset:2px}
+.count button:focus-visible{outline-offset:-4px}
+.switch{border-top:1px solid #e4ebf3;padding-top:20px;justify-content:space-between;font-size:15px;cursor:pointer;font-weight:600;min-height:50px}
+.switch input{appearance:none;border-radius:18px;background:#a5b4c3;width:47px;height:28px;position:relative;margin:0;cursor:pointer}
+.switch input:checked{background:var(--blue)}
+.switch input:before{content:'';position:absolute;top:4px;left:4px;width:20px;height:20px;background:white;border-radius:50%;box-shadow:0 1px 3px #0f2c5833;transition:transform .15s}
+.switch input:checked:before{transform:translateX(19px)}
+figure{margin:0;background-color:#e9f2fc;background-image:radial-gradient(#93afcf48 .85px,transparent 1px);background-size:16px 16px;display:flex;flex-flow:column;justify-content:center;position:relative;min-width:0}
+#scene{display:block;width:100%;max-height:430px;min-height:0}
+figcaption{background:#122d4c;color:white;margin:auto 22px 22px;padding:17px 23px;border-radius:13px}
+.line{font-size:14px;color:#c1d5ed}
+.line b{font-size:15px;color:#fff;font-weight:500}
+.total{font-size:clamp(24px,2.4vw,31px);font-weight:650;line-height:1.4;letter-spacing:-.025em}
+#status{font-size:14px;font-weight:600;color:#82e6c6;text-align:right}
+#status.diff{color:#ffd799}
+footer{color:var(--muted);font-size:13px;flex-wrap:wrap}
+footer span:first-child{font-weight:600}
+@media(min-width:801px){#scene{margin:auto}}
+@media(max-width:940px){section{grid-template-columns:40% minmax(0,1fr)}figcaption{padding:15px;margin:12px}.line,#status{font-size:13px}}
+@media(max-width:800px){
+main{max-width:530px;width:100%;margin:0 auto}
+header{padding:10px 16px}.brand{gap:7px}.brand svg{width:28px}.back{font-size:13px}
+section{display:flex;flex-direction:column;margin:0;border-radius:0;border:0}
+.controls{display:contents}.intro{order:0;padding:14px 18px 13px}.sub{margin:0;font-size:14px}
+h1{font-size:26px;margin:4px 0}figure{order:1}
+#scene{max-height:min(34vh,300px)}figcaption{margin:0 14px 14px;padding:10px 15px}
+.settings{order:2;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:17px}
+.field{font-size:13px}.switch{grid-column:span 2;padding:10px 0 2px}
+select,.count{margin-bottom:5px;height:46px;font-size:16px}select{padding-left:12px}
+.count button{width:32%}.sel svg{right:11px;top:15px}
+footer{padding:12px 17px;gap:4px;font-size:12px}
+}
+@media(max-width:465px){.back span{display:none}.back{width:40px;justify-content:center}.line,.line b,#status{font-size:12px}.row{gap:6px}.total{font-size:21px}}
+@media(max-width:360px){.field{font-size:12px}.line b,.line,#status{font-size:11px}.total{font-size:19px}.settings{gap:6px}.brand{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#125fc9"/><path d="M10 28V18L17 14V28M23 28V11L30 7V28M8 31H32" stroke="#fff" stroke-width="2.3" fill="none"/></svg>Конфигуратор котельной</div>
+<button class="back" id="reset" aria-label="Вернуть исходный пример" title="Вернуть исходный пример"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/></svg><span>Вернуть пример</span></button>
+</header>
+<section>
+<div class="controls">
+<div class="intro"><div class="eyebrow">Шаг 2 из 3 · Оборудование</div><h1>Подбор котлов</h1><p class="sub">Атмосферные котлы Rossen</p></div>
+<div class="settings">
+<div><label for="power" class="field">Мощность котла</label><div class="sel"><select id="power"></select><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="#2b4a66" stroke-width="1.8"/></svg></div></div>
+<div><div class="field" id="quantity">Количество котлов</div><div class="count" role="group" aria-labelledby="quantity"><button id="minus" aria-label="Убрать один котёл">−</button><output id="num">3</output><button id="plus" aria-label="Добавить один котёл">+</button></div></div>
+<label class="switch">Дымовая труба<input id="stack" type="checkbox" role="switch" checked></label>
+</div></div>
+<figure>
+<svg id="scene" viewBox="0 0 700 475" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема котельной"></svg>
+<figcaption aria-live="polite" aria-atomic="true">
+<div class="line"><span id="formula"></span><b>По ТУ 1 500 кВт</b></div>
+<div class="row"><strong class="total" id="result"></strong><span id="status"></span></div>
+</figcaption></figure>
+</section>
+<footer><span>Демо второго шага · Одна группа котлов</span><span>Схема условная. Итоговая стоимость здесь не рассчитывается.</span></footer>
+</main>
+<script>
+const el = id=>document.getElementById(id);
+let n=3;
+const powers=[60,80,100,120,150,200,250,300,400,500];
+for(const k of powers)el('power').add(new Option(k+' кВт',k,k===500,k===500));
+const fmt=x=>x.toLocaleString('ru-RU');
+const times=(k,fn)=>Array.from({length:k},(_,i)=>fn(i)).join('');
+function render(){
+  const p=+el('power').value, q=p*n, d=q-1500, stack=el('stack').checked;
+  el('num').textContent=n;el('minus').disabled=n===1;el('plus').disabled=n===9;
+  el('formula').textContent=n+' × '+p+' кВт';
+  el('result').textContent=fmt(q)+' кВт';
+  el('status').textContent=d===0?'✓ Мощность совпадает':(d>0?'Выше на ':'Ниже на ')+fmt(Math.abs(d))+' кВт';
+  el('status').classList.toggle('diff',d!==0);
+  const scene=el('scene');
+  scene.setAttribute('aria-label','Котлов на схеме — '+n+', по '+p+' кВт, '+(stack?'с дымовой трубой':'без дымовой трубы'));
+  const grad=(id,c)=>'<linearGradient id="'+id+'">'+c.map((v,i)=>'<stop offset="'+i/(c.length-1)+'" stop-color="#'+v+'"/>').join('')+'</linearGradient>';
+  let drawing=`<defs>
+  ${grad('steel',['859bac','f7fcff','c4d2de','748ca1','adbecb'])}
+  ${grad('band',['a8252d','ff7f69','ea4a3c','ae3034','de4434'])}
+  ${grad('blue',['2679da','135db7','134c9e'])}
+  ${grad('dark',['193756','0c243d'])}
+  <filter id="shadow" x="-35%" y="-50%" width="180%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+  <pattern id="panel" width="14" height="100" patternUnits="userSpaceOnUse"><rect width="14" height="100" fill="#dbe5ed"/><path d="M1 0V100" stroke="#b5c7d7"/><path d="M3 0V100" stroke="white"/></pattern>
+  <g id="unit">
+  <path d="M-104 145L-21 177L106 124L18 86Z" fill="#375775" opacity=".27" filter="url(#shadow)"/>
+  <g transform="matrix(1 -.46 0 1 -16 73)">
+  <rect width="94" height="97" fill="url(#dark)"/>
+  <rect x="2" y="4" width="89" height="84" fill="#164780" rx="1"/>
+  ${times(6,i=>'<path d="M56 '+(61+3*i)+'h26" stroke="#0a2f5c" stroke-width="1.8"/>')}
+  <path d="M34 5V88M46 5V88" stroke="#0f3763" stroke-width="1.4"/>
+  </g>
+  <g transform="matrix(1 .38 0 1 -94 43.24)">
+  <rect width="78" height="97" fill="#193853"/>
+  <rect y="2" width="78" height="87" fill="url(#blue)"/>
+  <rect x="5" y="7" width="68" height="22" rx="2" fill="#112d4e"/>
+  <rect x="12" y="12" width="30" height="12" rx="1" fill="#8ad6ec"/>
+  <rect x="15" y="15" width="19" height="2" fill="#265d78"/><rect x="15" y="19" width="12" height="2" fill="#265d78"/>
+  <circle cx="51" cy="18" r="2.6" fill="#34dfa9"/><circle cx="62" cy="18" r="3" fill="#fe8458"/>
+  <rect x="5" y="33" width="68" height="50" rx="2" fill="#e1edf6"/>
+  <rect x="9" y="37" width="60" height="42" rx="1" fill="#f3f8fc"/>
+  ${times(7,i=>'<path d="M16 '+(46+i*4)+'h46" stroke="#406281" stroke-width="2.1"/>')}
+  <path d="M5 95h12M60 95h12" stroke="#0e233a" stroke-width="6"/>
+  </g>
+  <path d="M0 0L78 29.64L-16 72.88L-94 43.24Z" fill="#438fe4"/>
+  <path d="M0 6L63 30L-15 66L-79 42Z" fill="#74aff0"/>
+  <path d="M-94 43.24L-16 72.88" stroke="#bedcff" stroke-width="1.4"/>
+  <ellipse cx="0" cy="29" rx="17" ry="7" fill="#16477a"/>
+  <path d="M-13 12V28Q0 37 13 28V12" fill="url(#steel)"/><ellipse cx="0" cy="12" rx="13" ry="5" fill="#5c7487"/>
+  <ellipse cx="-43" cy="41" rx="8" ry="4" fill="#0b396c"/>
+  <path d="M-43 41V17Q-43 10 -36 7L-9 -5" fill="none" stroke="#be5425" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-44 40V17Q-44 9 -36 6L-9 -6" fill="none" stroke="#ffac59" stroke-width="3" stroke-linecap="round"/>
+  </g></defs>
+  <path d="M43 280L456 451L676 344L257 179Z" fill="#476481" filter="url(#shadow)" opacity=".29"/>
+  <path d="M31 255L451 414.6V433L31 273Z" fill="#92a9be"/>
+  <path d="M451 414.6L656 320.3V338.3L451 433Z" fill="#647f9a"/>
+  <path d="M31 255L451 414.6L656 320.3L236 160.7Z" fill="#cedce7" stroke="white" stroke-width="2"/>
+  <g stroke="#b2c5d5" stroke-width="1">
+  ${times(9,i=>`<path d="M${236+i*42} ${161+i*15.96}l-205 94.3"/>`)}
+  ${times(4,i=>`<path d="M${236-i*41} ${161+i*18.86}l420 159.6"/>`)}
+  </g>
+  <g transform="matrix(1 .38 0 1 236 61)">
+  <rect width="310" height="100" fill="url(#panel)"/>
+  <path d="M0 96H310" stroke="#68849b" stroke-width="8"/>
+  <path d="M0 0H310" stroke="#1057a8" stroke-width="9"/>
+  <path d="M0 -4l8 -6h310l-8 6Z" fill="#509bee"/>
+  <rect x="310" y="-4" width="5" height="102" fill="#426286"/>
+  ${times(3,i=>`<g transform="translate(${23+i*93},17)"><rect width="73" height="32" fill="#a2bccf" stroke="#fff" stroke-width="3"/><path d="M0 0h73L0 30" fill="#bad3e6"/><path d="M36 0v32" stroke="#f8fcff" stroke-width="3"/></g>`)}
+  <path d="M0 63H298M0 80H298" stroke="#51677f" stroke-width="8"/>
+  <path d="M0 62H298" stroke="#ed8339" stroke-width="5"/><path d="M0 79H298" stroke="#4196dc" stroke-width="5"/>
+  ${times(6,i=>`<path d="M${22+i*50} 57v12m0 5v12" stroke="#374f68" stroke-width="5"/>`)}
+  </g>
+  <g transform="matrix(1 -.46 0 1 31 155.3)">
+  <rect width="205" height="100" fill="url(#panel)"/>
+  <path d="M0 96H205" stroke="#8da2b6" stroke-width="8"/>
+  <path d="M0 0H205" stroke="#216dc2" stroke-width="9"/>
+  <path d="M0 -4l-8 -7H197l8 7Z" fill="#6ba6e3"/><path d="M0 -4l-8 -7V92l8 8Z" fill="#63819e"/>
+  <rect x="21" y="20" width="62" height="53" fill="#647f98" stroke="#fafcff" stroke-width="3"/>
+  ${times(8,i=>`<path d="M25 ${25+i*6}h54" stroke="#c6d9e7" stroke-width="3"/>`)}
+  <rect x="112" y="15" width="55" height="80" fill="#b5c7d6" stroke="#7793ac" stroke-width="2"/><path d="M120 59h11" stroke="#334659" stroke-width="4"/>
+  </g>`;
+  if(stack){
+    drawing+=`<g transform="translate(573,40)">
+    <ellipse cx="9" cy="271" rx="43" ry="15" fill="#6b849e" opacity=".35"/>
+    <path d="M-25 256v12c0 14 50 14 50 0v-12" fill="url(#steel)"/>
+    <ellipse cy="256" rx="25" ry="10" fill="#6a849b"/>
+    <path d="M-17 0V255q17 13 34 0V0" fill="url(#steel)"/>
+    ${[0,48,96].map(y=>`<path d="M-17 ${y}q17 11 34 0v24q-17 11-34 0Z" fill="url(#band)"/>`).join('')}
+    ${[145,188,234].map(y=>`<path d="M-18 ${y}q18 11 36 0" fill="none" stroke="#667e94" stroke-width="4"/>`).join('')}
+    <ellipse rx="17.5" ry="6.5" fill="#435971" stroke="#d4e4f0" stroke-width="2"/>
+    <g fill="none" stroke="#30495e" stroke-width="2"><path d="M16 17h8v242h-7M38 259V17H24M16 127h8M16 226h8"/>
+    ${times(22,i=>`<path d="M24 ${26+i*10.4}l14 -4"/>`)}</g>
+    <path d="M-13 207l-45 -17" stroke="#64788b" stroke-width="22" stroke-linecap="round"/><path d="M-13 203l-45 -17" stroke="#ccdbe5" stroke-width="12" stroke-linecap="round"/>
+    </g>`;
+  }
+  const lines=n>4?[Math.ceil(n/2),Math.floor(n/2)]:[n];
+  const scale=Math.min(n>4?.76:1.13, (stack?338:381)/(lines[0]*100));
+  lines.forEach((amount,row)=>{
+    const v=n>4?34+92*row:118-46*scale;
+    for(let i=0;i<amount;i++){
+      const u=(stack?181:210)+(i-(amount-1)/2)*scale*104-39*scale;
+      const x=236+u-v,y=161+u*.38+v*.46-97*scale;
+      drawing+='<use href="#unit" transform="translate('+x+' '+y+') scale('+scale+')"/>';
+    }
+  });
+  scene.innerHTML=drawing;
+}
+el('plus').onclick=()=>{n=Math.min(n+1,9);render()};
+el('minus').onclick=()=>{n=Math.max(n-1,1);render()};
+el('power').onchange=el('stack').onchange=render;
+el('reset').onclick=()=>{n=3;el('power').value='500';el('stack').checked=true;render()};
+render();
+</script></body></html>
